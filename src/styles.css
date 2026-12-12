@@ -235,3 +235,68 @@ nav{padding-bottom:max(8px,env(safe-area-inset-bottom));height:calc(76px + env(s
  .receipt-row{gap:8px}
 }
 @media(prefers-reduced-motion:reduce){#toast,.confirm-modal{transition:none;animation:none}}
+
+
+/* Fixed-height conversation: keep composer visible and scroll the message history */
+.shell:has(.chatlog){
+  display:flex;
+  flex-direction:column;
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  padding-bottom:0;
+}
+.shell:has(.chatlog)>header{flex:0 0 78px;position:relative;top:auto}
+.shell:has(.chatlog)>main{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  min-height:0;
+  height:0;
+  overflow:hidden;
+  padding:12px clamp(12px,3vw,24px) 8px;
+}
+.shell:has(.chatlog)>main>.chat-room-head,
+.shell:has(.chatlog)>main>.chat-security-note,
+.shell:has(.chatlog)>main>.chat-settings-menu,
+.shell:has(.chatlog)>main>.chat-entry-form,
+.shell:has(.chatlog)>main>.chat-compose-area{flex:0 0 auto}
+.shell:has(.chatlog)>main>.chatlog{
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  min-height:0;
+  height:0;
+  max-height:none;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-gutter:stable;
+  scroll-behavior:auto;
+  margin:8px 0 0;
+}
+.shell:has(.chatlog)>main>.chat-compose-area{
+  position:relative;
+  inset:auto;
+  z-index:5;
+  margin:8px -2px 0;
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom));
+  background:#f8faff;
+}
+.shell:has(.chatlog)>footer{display:none}
+.shell:has(.chatlog)>nav{z-index:10}
+@media(max-width:650px){
+  .shell:has(.chatlog)>header{flex-basis:70px;height:70px}
+  .shell:has(.chatlog)>main{padding:9px 10px 5px}
+  .shell:has(.chatlog)>main>.chat-security-note{margin:7px 2px 4px}
+  .shell:has(.chatlog)>main>.chatlog{margin-top:5px;padding:12px 4px}
+  .shell:has(.chatlog)>main>.chat-compose-area{margin-top:6px}
+}
+@media(max-width:360px){
+  .shell:has(.chatlog)>header{flex-basis:66px;height:66px}
+  .shell:has(.chatlog)>main{padding-left:7px;padding-right:7px}
+}
+@supports not (height:100dvh){
+  .shell:has(.chatlog){height:100vh}
+}
