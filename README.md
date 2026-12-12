@@ -38,6 +38,6 @@ Never put a database password or service-role/secret key in frontend code.
 - Balances are derived from ledger entries and linked repayments, not editable totals.
 
 ## Not yet activated or verified
-The SQL migrations still need to be run in the Supabase project and the three Auth accounts need to be created and linked. No live production deployment has been made. Automated 10 PM PKT daily/weekly report delivery, push notifications, member deactivation/password-reset tools, backups/restore, and end-to-end security tests are still pending. The admin member-creation Edge Function must be deployed and its service-role secret configured before using that screen. Do not treat the application as production-ready until those steps and tests are complete.
+The SQL migrations still need to be run in the Supabase project and the three Auth accounts need to be created and linked. No live production deployment has been made. Daily/weekly report notifications are prepared in code but will not run until the `admin-create-member` and `scheduled-reports` Edge Functions are deployed, the `REPORT_CRON_SECRET` and Supabase Vault secrets are configured, and migration 004 is applied. Push notifications, member deactivation/password-reset tools, backups/restore, and end-to-end security tests are still pending. Do not treat the application as production-ready until those steps and tests are complete.
 
 Developer credit: **Software Made By Raja Raj Kumar · 03337794353**.
