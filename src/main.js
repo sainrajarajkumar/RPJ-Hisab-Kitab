@@ -45,7 +45,7 @@ async function save(e,skipDuplicate=false){
  const m=f.get('member'),from=f.get('direction')==='gave'?S.profile.id:m,to=f.get('direction')==='gave'?m:S.profile.id,method=f.get('method'),happenedAt=new Date(f.get('date')).toISOString();
  if(!skipDuplicate){
   const submittedTime=new Date(happenedAt).getTime();
-  const duplicate=S.tx.find(t=>t.from_user===from&&t.to_user===to&&Number(t.amount_paisa)===amount&&t.payment_method===method&&Math.abs(new Date(t.happened_at).getTime()-submittedTime)<=24*60*60*1000);
+  const duplicate=S.tx.find(t=>((t.from_user===from&&t.to_user===to)||(t.from_user===to&&t.to_user===from))&&Number(t.amount_paisa)===amount&&t.payment_method===method&&Math.abs(new Date(t.happened_at).getTime()-submittedTime)<=24*60*60*1000);
   if(duplicate)return showDuplicateWarning(()=>save({preventDefault(){},target:form},true),duplicate,amount);
  }
  S.busy=true;render();
