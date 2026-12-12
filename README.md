@@ -12,8 +12,8 @@ Private three-member hisab and pair-chat application for Raja, Piyaro and Jalal.
 1. Install Node.js 20+.
 2. Open the Supabase project.
 3. Run migrations in order from `supabase/migrations/` in the Supabase SQL Editor.
-4. Create exactly three Auth users (Raja, Piyaro, Jalal). Keep public sign-up disabled.
-5. Link each Auth UUID to a matching row in `public.profiles`; the example insert statements are at the end of migration 001.
+4. Keep public sign-up disabled. Create Raja's Auth user first, then insert Raja's UUID into `public.profiles` as `admin` (see the comment at the end of migration 001).
+5. Deploy `supabase/functions/admin-create-member/index.ts` using the Supabase CLI and set `SUPABASE_SERVICE_ROLE_KEY` as an Edge Function secret. Raja can then create Piyaro and Jalal from the admin screen. Never put this secret in frontend code.
 6. The project client URL and publishable key are configured in `src/supabase.js`. For another environment, use `.env` based on `.env.example`.
 7. Run `npm install`, then `npm run dev`.
 
@@ -38,6 +38,6 @@ Never put a database password or service-role/secret key in frontend code.
 - Balances are derived from ledger entries and linked repayments, not editable totals.
 
 ## Not yet activated or verified
-The SQL migrations still need to be run in the Supabase project and the three Auth accounts need to be created and linked. No live production deployment has been made. Automated 10 PM PKT daily/weekly report delivery, push notifications, admin account-management screens, backups/restore, and end-to-end security tests are still pending. Do not treat the application as production-ready until those steps and tests are complete.
+The SQL migrations still need to be run in the Supabase project and the three Auth accounts need to be created and linked. No live production deployment has been made. Automated 10 PM PKT daily/weekly report delivery, push notifications, member deactivation/password-reset tools, backups/restore, and end-to-end security tests are still pending. The admin member-creation Edge Function must be deployed and its service-role secret configured before using that screen. Do not treat the application as production-ready until those steps and tests are complete.
 
 Developer credit: **Software Made By Raja Raj Kumar · 03337794353**.
