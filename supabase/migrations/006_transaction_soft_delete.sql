@@ -24,7 +24,7 @@ alter table public.transaction_audit_logs
 
 -- Prevent edits or repayments against an already deleted entry.
 create or replace function public.edit_transaction(p_transaction_id uuid,p_amount_paisa bigint,p_description text)
-returns void language plpgsql security definer set search_path=public as $
+returns void language plpgsql security definer set search_path=public as $$
 declare v_old public.transactions%rowtype; v_new jsonb;
 begin
   select * into v_old from public.transactions where id=p_transaction_id for update;
@@ -37,10 +37,10 @@ begin
   values(p_transaction_id,auth.uid(),'edited',to_jsonb(v_old),v_new);
   insert into public.notifications(user_id,category,title,body,related_id)
   values(case when auth.uid()=v_old.from_user then v_old.to_user else v_old.from_user end,'hisab','Hisab entry edited',coalesce(p_description,''),p_transaction_id);
-end $;
+end $$;
 
 create or replace function public.create_settlement(p_transaction_id uuid,p_amount_paisa bigint,p_note text)
-returns uuid language plpgsql security definer set search_path=public as $
+returns uuid language plpgsql security definer set search_path=public as $$
 declare v_tx public.transactions%rowtype; v_paid bigint; v_id uuid;
 begin
   select * into v_tx from public.transactions where id=p_transaction_id for update;
@@ -53,7 +53,7 @@ begin
   insert into public.notifications(user_id,category,title,body,related_id)
   values(case when auth.uid()=v_tx.from_user then v_tx.to_user else v_tx.from_user end,'repayment','Repayment recorded',coalesce(p_note,''),p_transaction_id);
   return v_id;
-end $;
+end $$;
 
 create or replace function public.rpj_post_transaction_chat_activity()
 returns trigger
