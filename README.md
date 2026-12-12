@@ -5,22 +5,39 @@ Private three-member hisab and pair-chat application for Raja, Piyaro and Jalal.
 ## Stack
 - Vite + JavaScript frontend
 - Supabase Auth, PostgreSQL, Row Level Security and Realtime
-- Installable mobile-first PWA
+- Installable mobile-first PWA shell
 - No Firebase
 
 ## Local setup
 1. Install Node.js 20+.
-2. Create a Supabase project.
-3. Run `supabase/migrations/001_initial_schema.sql` in Supabase SQL Editor.
-4. Create exactly three Auth users in Supabase Dashboard. Keep public sign-up disabled.
-5. Insert each user's Auth UUID into `public.profiles` using the example statements at the bottom of the migration.
-6. Copy `.env.example` to `.env`; add the Supabase Project URL and publishable/anon key. Never put the service-role key in frontend code.
+2. Open the Supabase project.
+3. Run migrations in order from `supabase/migrations/` in the Supabase SQL Editor.
+4. Create exactly three Auth users (Raja, Piyaro, Jalal). Keep public sign-up disabled.
+5. Link each Auth UUID to a matching row in `public.profiles`; the example insert statements are at the end of migration 001.
+6. The project client URL and publishable key are configured in `src/supabase.js`. For another environment, use `.env` based on `.env.example`.
 7. Run `npm install`, then `npm run dev`.
 
-## Security design
-Transactions are visible only to their sender and receiver. Chat messages are visible only to conversation members. Database RPCs validate transaction creation, creator-only editing and linked repayments. Raja's admin role does not grant access to Piyaro–Jalal private records.
+Never put a database password or service-role/secret key in frontend code.
 
-## Status
-The repository now contains the application shell, responsive UI, Supabase client, original logo, install manifest and initial database migration. It is not yet a deployed production service. Supabase provisioning, account linking, full chat/settlement UI, accurate net balance calculation including settlements, PDF reports, scheduled 10 PM PKT report delivery, push notifications, backup/restore and end-to-end RLS tests remain to be completed and verified.
+## Current implementation
+- Supabase email/password sign-in.
+- Pair-wise transaction creation with editable date/time and payment method.
+- Creator-only transaction editing with audit history.
+- Linked partial/full repayments with outstanding balance calculation.
+- Private pair chat with Realtime message updates.
+- Member-only transaction history and pair-wise balances.
+- PDF statements for one pair or all accounts visible to the signed-in member; daily, weekly, monthly and custom periods.
+- In-app notifications with mark-read and manual clear.
+- Mobile-first UI, RPJ logo, install manifest and cached app shell.
+
+## Security boundaries
+- Transaction reads are limited by RLS to the sender and receiver.
+- Chat reads are limited by conversation membership.
+- Notifications are limited to their owner.
+- Raja's admin role does not grant access to Piyaro–Jalal private financial records or chat.
+- Balances are derived from ledger entries and linked repayments, not editable totals.
+
+## Not yet activated or verified
+The SQL migrations still need to be run in the Supabase project and the three Auth accounts need to be created and linked. No live production deployment has been made. Automated 10 PM PKT daily/weekly report delivery, push notifications, admin account-management screens, backups/restore, and end-to-end security tests are still pending. Do not treat the application as production-ready until those steps and tests are complete.
 
 Developer credit: **Software Made By Raja Raj Kumar · 03337794353**.
