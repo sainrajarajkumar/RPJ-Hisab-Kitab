@@ -12,6 +12,6 @@ export const supabase = configured
         autoRefreshToken: true,
         detectSessionInUrl: true,
       },
-      realtime: { params: { eventsPer second: 10 } },
+      realtime: { params: { eventsPerSecond: 10 } },
     })
   : null;
