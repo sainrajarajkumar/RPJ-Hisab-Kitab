@@ -22,6 +22,39 @@ alter table public.transaction_audit_logs
   add constraint transaction_audit_logs_action_check
   check (action in ('created','edited','deleted'));
 
+-- Prevent edits or repayments against an already deleted entry.
+create or replace function public.edit_transaction(p_transaction_id uuid,p_amount_paisa bigint,p_description text)
+returns void language plpgsql security definer set search_path=public as $
+declare v_old public.transactions%rowtype; v_new jsonb;
+begin
+  select * into v_old from public.transactions where id=p_transaction_id for update;
+  if not found or v_old.deleted_at is not null then raise exception 'Transaction not found or deleted'; end if;
+  if v_old.created_by<>auth.uid() then raise exception 'Only creator can edit'; end if;
+  if p_amount_paisa<=0 or length(coalesce(p_description,''))>500 then raise exception 'Invalid edit'; end if;
+  update public.transactions set amount_paisa=p_amount_paisa,description=coalesce(p_description,''),edited_at=now() where id=p_transaction_id;
+  select to_jsonb(t) into v_new from public.transactions t where t.id=p_transaction_id;
+  insert into public.transaction_audit_logs(transaction_id,actor_id,action,old_data,new_data)
+  values(p_transaction_id,auth.uid(),'edited',to_jsonb(v_old),v_new);
+  insert into public.notifications(user_id,category,title,body,related_id)
+  values(case when auth.uid()=v_old.from_user then v_old.to_user else v_old.from_user end,'hisab','Hisab entry edited',coalesce(p_description,''),p_transaction_id);
+end $;
+
+create or replace function public.create_settlement(p_transaction_id uuid,p_amount_paisa bigint,p_note text)
+returns uuid language plpgsql security definer set search_path=public as $
+declare v_tx public.transactions%rowtype; v_paid bigint; v_id uuid;
+begin
+  select * into v_tx from public.transactions where id=p_transaction_id for update;
+  if not found or v_tx.deleted_at is not null or auth.uid() not in(v_tx.from_user,v_tx.to_user) then raise exception 'Transaction unavailable'; end if;
+  if p_amount_paisa<=0 or length(coalesce(p_note,''))>300 then raise exception 'Invalid repayment'; end if;
+  select coalesce(sum(amount_paisa),0) into v_paid from public.settlements where transaction_id=p_transaction_id;
+  if v_paid+p_amount_paisa>v_tx.amount_paisa then raise exception 'Repayment exceeds outstanding'; end if;
+  insert into public.settlements(transaction_id,paid_by,amount_paisa,note)
+  values(p_transaction_id,v_tx.to_user,p_amount_paisa,coalesce(p_note,'')) returning id into v_id;
+  insert into public.notifications(user_id,category,title,body,related_id)
+  values(case when auth.uid()=v_tx.from_user then v_tx.to_user else v_tx.from_user end,'repayment','Repayment recorded',coalesce(p_note,''),p_transaction_id);
+  return v_id;
+end $;
+
 create or replace function public.rpj_post_transaction_chat_activity()
 returns trigger
 language plpgsql
