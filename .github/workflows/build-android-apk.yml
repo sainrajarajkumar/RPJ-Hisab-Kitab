@@ -1,0 +1,70 @@
+name: Build RPJ Hisab Kitab Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-android-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install web dependencies and Capacitor
+        run: |
+          npm install
+          npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Configure Android wrapper
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.rpjhisabkitab.app",
+            "appName": "RPJ Hisab Kitab",
+            "webDir": "dist",
+            "server": {
+              "url": "https://sainrajarajkumar.github.io/RPJ-Hisab-Kitab/",
+              "cleartext": false,
+              "allowNavigation": [
+                "sainrajarajkumar.github.io",
+                "ahtmwrzyonyixxptuvca.supabase.co"
+              ]
+            }
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+      - name: Build installable debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RPJ-Hisab-Kitab-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
