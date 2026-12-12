@@ -1,5 +1,5 @@
 const BASE = new URL("./", self.location).pathname;
-const CACHE = "rpj-hisab-shell-v16";
+const CACHE = "rpj-hisab-shell-v17";
 const CORE = [BASE, BASE + "index.html", BASE + "logo.svg", BASE + "manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
