@@ -356,26 +356,25 @@ nav{padding-bottom:max(8px,env(safe-area-inset-bottom));height:calc(76px + env(s
 }
 
 
-/* Final chat composer placement: pin controls to the viewport above bottom navigation.
-   This avoids flex/viewport-height clipping on mobile and desktop browsers. */
-.shell:has(.chatlog)>main{padding-bottom:86px!important}
-.shell:has(.chatlog) .chat-compose-area{
-  position:fixed!important;
-  left:50%!important;
-  right:auto!important;
-  bottom:calc(76px + env(safe-area-inset-bottom))!important;
-  transform:translateX(-50%)!important;
-  width:min(920px,100%)!important;
-  margin:0!important;
-  padding:10px clamp(10px,3vw,24px) calc(10px + env(safe-area-inset-bottom))!important;
-  background:rgba(248,250,255,.98)!important;
-  border-top:1px solid #e4eaf4;
-  box-shadow:0 -8px 24px #172b4d10;
-  z-index:20!important;
+/* Keep the chat composer as a real row between the conversation and bottom navigation.
+   The message list scrolls independently; the composer is never positioned over it. */
+.shell:has(.chatlog)>main{padding-bottom:5px!important}
+.shell:has(.chatlog)>main>.chatlog{flex:1 1 0!important;min-height:0!important;height:0!important;overflow-y:auto!important}
+.shell:has(.chatlog)>.chat-compose-area{
+  display:block!important;visibility:visible!important;position:relative!important;
+  inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+  transform:none!important;flex:0 0 auto!important;width:100%!important;max-width:920px!important;
+  align-self:center!important;margin:0!important;padding:9px clamp(10px,3vw,24px) calc(9px + env(safe-area-inset-bottom))!important;
+  background:rgba(248,250,255,.99)!important;border-top:1px solid #e4eaf4;
+  box-shadow:0 -8px 24px #172b4d10;z-index:12!important;
 }
-.shell:has(.chatlog) .chatlog{padding-bottom:24px!important}
-.shell:has(.chatlog) .chat-compose-row{width:100%;max-width:100%}
-.shell:has(.chatlog) .chat-compose-row .chat-attach,
-.shell:has(.chatlog) .chat-compose-row .chat-entry-shortcut{flex-shrink:0!important}
-.shell:has(.chatlog) .chat-compose-row .sendbar{flex:1 1 0!important}
-.shell:has(.chatlog) .chat-compose-row .sendbar input{width:0!important;flex:1 1 0!important}
+.shell:has(.chatlog)>.chat-compose-area .chat-compose-row{display:flex!important;align-items:center;gap:7px;width:100%;min-height:44px}
+.shell:has(.chatlog)>.chat-compose-area .sendbar{display:flex!important;flex:1 1 auto!important;min-width:0!important;margin:0!important}
+.shell:has(.chatlog)>.chat-compose-area .sendbar input{display:block!important;visibility:visible!important;min-width:0!important;width:100%!important;flex:1 1 auto!important;height:44px!important}
+.shell:has(.chatlog)>.chat-compose-area .sendbar button{display:grid!important;visibility:visible!important;place-items:center;flex:0 0 44px!important;width:44px!important;height:44px!important}
+.shell:has(.chatlog)>nav{flex:0 0 auto!important}
+@media(max-width:420px){
+  .shell:has(.chatlog)>.chat-compose-area{padding-left:9px!important;padding-right:9px!important}
+  .shell:has(.chatlog)>.chat-compose-area .chat-compose-row{gap:5px}
+  .shell:has(.chatlog)>.chat-compose-area .sendbar input{padding:0 10px}
+}
