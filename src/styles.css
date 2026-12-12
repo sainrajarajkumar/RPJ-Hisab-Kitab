@@ -354,3 +354,28 @@ nav{padding-bottom:max(8px,env(safe-area-inset-bottom));height:calc(76px + env(s
  .shell:has(.chatlog) .chat-compose-row .sendbar input{padding:0 10px}
  .shell:has(.chatlog) .chat-compose-row .sendbar button{flex-basis:40px!important;width:40px;height:40px}
 }
+
+
+/* Final chat composer placement: pin controls to the viewport above bottom navigation.
+   This avoids flex/viewport-height clipping on mobile and desktop browsers. */
+.shell:has(.chatlog)>main{padding-bottom:86px!important}
+.shell:has(.chatlog) .chat-compose-area{
+  position:fixed!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:calc(76px + env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;
+  width:min(920px,100%)!important;
+  margin:0!important;
+  padding:10px clamp(10px,3vw,24px) calc(10px + env(safe-area-inset-bottom))!important;
+  background:rgba(248,250,255,.98)!important;
+  border-top:1px solid #e4eaf4;
+  box-shadow:0 -8px 24px #172b4d10;
+  z-index:20!important;
+}
+.shell:has(.chatlog) .chatlog{padding-bottom:24px!important}
+.shell:has(.chatlog) .chat-compose-row{width:100%;max-width:100%}
+.shell:has(.chatlog) .chat-compose-row .chat-attach,
+.shell:has(.chatlog) .chat-compose-row .chat-entry-shortcut{flex-shrink:0!important}
+.shell:has(.chatlog) .chat-compose-row .sendbar{flex:1 1 0!important}
+.shell:has(.chatlog) .chat-compose-row .sendbar input{width:0!important;flex:1 1 0!important}
