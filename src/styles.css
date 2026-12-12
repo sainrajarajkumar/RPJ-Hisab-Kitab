@@ -141,3 +141,14 @@ main>.welcome,main>.heading,main>.cards,main>.quick,main>.list,main>.form{animat
 .chat-attach-menu small{margin-top:3px;font-size:9px;color:#8a97aa}
 .attach-menu-note{padding:12px;color:#7f8da2;font-size:10px;line-height:1.5}
 @media(max-width:650px){.chat-compose-area{bottom:68px}.chat-compose-row .sendbar .primary{width:41px;height:41px}.chat-attach{width:41px;height:41px}}
+
+/* Shared WhatsApp-style profile photos */
+.avatar img,.member-avatar img,.chat-peer-avatar img,.chat-list-avatar img,.profile-photo-preview img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.avatar,.member-avatar,.chat-peer-avatar,.chat-list-avatar{overflow:hidden;flex:none}
+.profile-photo-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 20px;border:1px solid #e5ecf7;border-radius:23px;background:#fff;box-shadow:0 12px 32px #1b31530d;text-align:center}
+.profile-photo-preview{width:112px;height:112px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(145deg,#eaf1ff,#dce8ff);color:#315fbd;font:800 30px Manrope}
+.profile-photo-card>b{font:800 18px Manrope;color:#1b2c4b}.profile-photo-card>small{color:#8794aa;font-size:11px}
+#avatar-form{width:min(390px,100%);display:grid;gap:12px;margin-top:10px;text-align:left}
+.avatar-file-label{display:block;padding:15px;border:1px dashed #b8c9e7;border-radius:13px;background:#f7f9ff;color:#365b9d;font-size:12px;font-weight:800}
+.avatar-file-label input{display:block;width:100%;margin-top:10px;color:#64748b;font-size:11px}
+#avatar-form .primary{margin-top:4px}.remove-avatar,.profile-back{width:min(390px,100%);padding:12px;border:1px solid #e5eaf2;border-radius:12px;background:#fff;color:#d34e60;font-size:11px;font-weight:800}.profile-back{color:#526782}
