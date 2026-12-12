@@ -1,1 +1,18 @@
-{"name":"rpj-hisab-kitab","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"@supabase/supabase-js":"^2.57.0"},"devDependencies":{"vite":"^6.1.0"}}
+{
+  "name": "rpj-hisab-kitab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "jspdf": "^3.0.2"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}
