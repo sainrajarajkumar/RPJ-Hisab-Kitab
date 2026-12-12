@@ -404,3 +404,42 @@ nav{padding-bottom:max(8px,env(safe-area-inset-bottom));height:calc(76px + env(s
 .shell:has(.chatlog) .chatlog > .bubble.mine{
   align-self:flex-end;
 }
+
+
+/* Payment receipts are full-height cards in the scrolling history.
+   Prevent flexbox from compressing their height or clipping their contents. */
+.shell:has(.chatlog) .chatlog{
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overflow-anchor:none;
+}
+.shell:has(.chatlog) .chatlog > .receipt-message{
+  display:block!important;
+  flex:0 0 auto!important;
+  align-self:flex-start!important;
+  width:min(390px,94%)!important;
+  max-width:94%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:max-content!important;
+  max-height:none!important;
+  margin:2px 0 10px!important;
+  box-sizing:border-box!important;
+}
+.shell:has(.chatlog) .chatlog > .receipt-message.mine{
+  align-self:flex-end!important;
+}
+.shell:has(.chatlog) .receipt-message .receipt-top,
+.shell:has(.chatlog) .receipt-message .receipt-amount,
+.shell:has(.chatlog) .receipt-message .receipt-row,
+.shell:has(.chatlog) .receipt-message .receipt-description-card,
+.shell:has(.chatlog) .receipt-message .receipt-bottom{
+  flex-shrink:0!important;
+  box-sizing:border-box!important;
+}
+.shell:has(.chatlog) .receipt-message .receipt-row b{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
