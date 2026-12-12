@@ -334,3 +334,23 @@ nav{padding-bottom:max(8px,env(safe-area-inset-bottom));height:calc(76px + env(s
  .confirm-actions button{min-height:48px}
 }
 @media(prefers-reduced-motion:reduce){.confirm-illustration,.confirm-actions button{transition:none}}
+
+
+/* Keep chat controls visible on every screen size */
+.shell:has(.chatlog){display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden;padding-bottom:0}
+.shell:has(.chatlog)>main{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;height:0;overflow:hidden}
+.shell:has(.chatlog) .chatlog{display:flex!important;flex:1 1 0!important;min-height:0!important;height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain}
+.shell:has(.chatlog) .chat-compose-area{display:block!important;visibility:visible!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;min-height:58px;margin:7px 0 0!important;padding:7px 0 calc(8px + env(safe-area-inset-bottom))!important;background:#f7f9fd!important;z-index:12}
+.shell:has(.chatlog) .chat-compose-row{display:flex!important;align-items:center;gap:7px;min-height:44px}
+.shell:has(.chatlog) .chat-compose-row .sendbar{display:flex!important;visibility:visible!important;position:static!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;padding:0!important}
+.shell:has(.chatlog) .chat-compose-row .sendbar input{display:block!important;visibility:visible!important;min-width:0!important;flex:1 1 auto!important;width:100%;height:44px;font-size:16px}
+.shell:has(.chatlog) .chat-compose-row .sendbar button{display:grid!important;visibility:visible!important;place-items:center;flex:0 0 44px!important;width:44px;height:44px;padding:0}
+.chat-entry-shortcut{display:flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;height:42px;padding:0 10px;border:1px solid #d9e5fb;border-radius:13px;background:#edf3ff;color:#285fd4;font-size:11px;white-space:nowrap}
+.chat-entry-shortcut span{display:grid;place-items:center;width:22px;height:22px;border-radius:8px;background:#dce8ff;font-size:14px;font-weight:900}
+.chat-entry-shortcut:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:420px){
+ .chat-entry-shortcut{height:40px;padding:0 8px;font-size:10px}
+ .shell:has(.chatlog) .chat-compose-row{gap:5px}
+ .shell:has(.chatlog) .chat-compose-row .sendbar input{padding:0 10px}
+ .shell:has(.chatlog) .chat-compose-row .sendbar button{flex-basis:40px!important;width:40px;height:40px}
+}
