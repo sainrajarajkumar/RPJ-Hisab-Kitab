@@ -300,3 +300,37 @@ nav{padding-bottom:max(8px,env(safe-area-inset-bottom));height:calc(76px + env(s
 @supports not (height:100dvh){
   .shell:has(.chatlog){height:100vh}
 }
+
+
+/* RPJ branded, accessible confirmation experience */
+.confirm-modal{width:min(460px,100%);padding:25px 26px 20px;border:1px solid #e4ebf7;border-radius:28px;background:linear-gradient(155deg,#fff 0%,#f7faff 100%);text-align:left}
+.confirm-brandline{display:flex;align-items:center;gap:9px;margin-bottom:20px;color:#8794aa;font-size:9px;font-weight:900;letter-spacing:1.35px}
+.confirm-brandline i{color:#3b78ed;font-style:normal}
+.confirm-brand-dot{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:linear-gradient(145deg,#193b78,#397cf5);color:#fff;font:800 9px Manrope;letter-spacing:-.2px;box-shadow:0 5px 12px #2869d833}
+.confirm-brandline .modal-close{margin-left:auto;flex:none}
+.confirm-illustration{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 18px;border-radius:25px;background:radial-gradient(circle at 35% 25%,#fff,#e8f0ff);box-shadow:inset 0 0 0 1px #dce8ff,0 10px 24px #275fc014}
+.confirm-illustration svg{width:42px;height:42px;fill:none;stroke:#3478f6;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.confirm-illustration.is-danger{background:radial-gradient(circle at 35% 25%,#fff,#fff0f1);box-shadow:inset 0 0 0 1px #f5d5da,0 10px 24px #c43d5012}
+.confirm-illustration.is-danger svg{stroke:#d64b5e}
+.confirm-modal .modal-eyebrow{display:block;text-align:center;color:#4774ce;font-size:9px;letter-spacing:1.6px}
+.confirm-modal .danger-eyebrow{color:#c34a59}
+.confirm-modal h2{text-align:center;margin:9px 0 8px;font-size:23px;line-height:1.2;letter-spacing:-.5px}
+.confirm-modal .modal-subtitle{text-align:center;max-width:360px;margin:0 auto 17px;color:#687995;font-size:12px;line-height:1.7}
+.confirm-note{display:flex;align-items:flex-start;gap:10px;margin:0 0 20px;padding:13px 14px;border:1px solid #dce9ff;border-radius:15px;background:linear-gradient(120deg,#f0f6ff,#f8fbff);color:#425b80}
+.confirm-note>span{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#dceaff;color:#2868d8;font-size:13px;font-weight:900}
+.confirm-note p{margin:1px 0 0;font-size:11px;line-height:1.55;font-weight:650}
+.confirm-note-danger{border-color:#f2dce0;background:linear-gradient(120deg,#fff5f5,#fffafa);color:#7b4650}
+.confirm-note-danger>span{background:#ffe2e6;color:#c43e52}
+.confirm-actions{display:flex;gap:10px}
+.confirm-actions .modal-cancel{min-height:48px;border-radius:14px;color:#52617b;font-size:12px}
+.confirm-actions .modal-save{min-height:48px;border-radius:14px;font-size:12px}
+.confirm-footnote{display:block;margin-top:14px;text-align:center;color:#9aa6b9;font-size:9px;line-height:1.45}
+.confirm-modal .confirm-danger-button{background:linear-gradient(110deg,#e45f70,#bd3548)!important;box-shadow:0 8px 18px #df596733!important}
+@media(max-width:650px){
+ .confirm-modal{padding:22px 19px 17px;border-radius:25px}
+ .confirm-illustration{width:68px;height:68px;border-radius:22px;margin-bottom:15px}
+ .confirm-modal h2{font-size:21px}
+ .confirm-actions{position:static;padding:0;background:transparent}
+ .confirm-actions button{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){.confirm-illustration,.confirm-actions button{transition:none}}
