@@ -186,3 +186,5 @@ main>.welcome,main>.heading,main>.cards,main>.quick,main>.list,main>.form{animat
 .chat-settings-menu button small{display:block;margin-top:4px;color:#8290a5;font-size:9px;font-weight:500}
 .chat-settings-menu .danger-action{border-color:#f2dadd;background:#fff8f8;color:#c44857}
 .chat-settings-menu .clear-pending{margin:10px 2px 2px;padding:10px;border-radius:10px;background:#f2f6ff;color:#536b91;font-size:10px;line-height:1.5}
+
+.receipt-description-card{margin:10px 14px 12px;padding:11px 12px;border:1px solid #dce7f7;border-radius:12px;background:linear-gradient(135deg,#f3f7ff,#fbfdff)}.receipt-description-card small{display:block;margin-bottom:6px;color:#6e82a3;font-size:8px;font-weight:900;letter-spacing:1.1px}.receipt-description-card p{margin:0;color:#263d60;font-size:12px;line-height:1.55;font-weight:650;overflow-wrap:anywhere;white-space:pre-wrap}
