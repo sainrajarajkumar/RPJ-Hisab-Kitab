@@ -71,3 +71,5 @@ main>.welcome,main>.heading,main>.cards,main>.quick,main>.list,main>.form{animat
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(min-width:700px){main{padding:30px 34px}.cards{gap:18px}.quick{gap:14px}.card{padding:21px}}
 @media(max-width:420px){.welcome{padding:22px 19px;border-radius:21px}.quick button{min-height:94px}.quick b{font-size:9px}.quick small{font-size:8px}}
+
+.tx-actions{display:flex;flex-direction:column;gap:5px;flex:none}.tx-actions button{border:1px solid #e2e9f4;background:#fff;border-radius:8px;padding:5px 8px;font-size:10px;font-weight:700;color:#356df3}.tx-actions button[data-delete]{color:#d84d60;border-color:#f2dce0}.tx-actions button:hover{background:#f5f8ff}@media(max-width:420px){.tx-actions{gap:3px}.tx-actions button{padding:5px 6px;font-size:9px}}
