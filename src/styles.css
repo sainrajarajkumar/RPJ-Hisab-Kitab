@@ -73,3 +73,26 @@ main>.welcome,main>.heading,main>.cards,main>.quick,main>.list,main>.form{animat
 @media(max-width:420px){.welcome{padding:22px 19px;border-radius:21px}.quick button{min-height:94px}.quick b{font-size:9px}.quick small{font-size:8px}}
 
 .tx-actions{display:flex;flex-direction:column;gap:5px;flex:none}.tx-actions button{border:1px solid #e2e9f4;background:#fff;border-radius:8px;padding:5px 8px;font-size:10px;font-weight:700;color:#356df3}.tx-actions button[data-delete]{color:#d84d60;border-color:#f2dce0}.tx-actions button:hover{background:#f5f8ff}@media(max-width:420px){.tx-actions{gap:3px}.tx-actions button{padding:5px 6px;font-size:9px}}
+
+
+/* Elegant transaction edit dialog */
+.modal-backdrop{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(10,22,48,.58);backdrop-filter:blur(8px);animation:modal-fade .2s ease both}
+.edit-modal{width:min(440px,100%);max-height:min(90vh,720px);overflow:auto;padding:25px;border:1px solid #e4ebf7;border-radius:25px;background:linear-gradient(155deg,#fff 0%,#f8faff 100%);box-shadow:0 28px 90px #07163155;animation:modal-rise .24s cubic-bezier(.2,.8,.2,1) both}
+.modal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.modal-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#e7efff,#d9e6ff);color:#285fd4;font-size:24px;box-shadow:inset 0 0 0 1px #d6e3ff}
+.modal-close{width:35px;height:35px;border:1px solid #e7edf6;border-radius:50%;background:#fff;color:#73819a;font-size:23px;line-height:1}
+.modal-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#4774ce}
+.edit-modal h2{margin:7px 0 6px;color:#132344;font:800 25px Manrope;letter-spacing:-.7px}
+.modal-subtitle{margin:0 0 22px;color:#7d8ba5;font-size:12px;line-height:1.6}
+.edit-modal label{display:block;margin:0 0 15px;color:#52617b;font-size:11px;font-weight:800}
+.edit-modal input,.edit-modal textarea{display:block;width:100%;margin-top:8px;padding:14px;border:1px solid #e0e7f2;border-radius:13px;background:#fff;color:#1c2d4a;font:500 14px 'DM Sans',sans-serif;resize:vertical;transition:border-color .18s ease,box-shadow .18s ease}
+.edit-modal input:focus,.edit-modal textarea:focus{outline:0;border-color:#78a1ff;box-shadow:0 0 0 4px #397cf51a}
+.modal-info{margin:4px 0 20px;padding:12px 13px;border-radius:12px;background:#f0f5ff;color:#687995;font-size:11px;line-height:1.5}
+.modal-actions{display:flex;gap:10px}
+.modal-cancel{flex:1;padding:13px 12px;border:1px solid #e1e8f3;border-radius:12px;background:#fff;color:#52617b;font-size:12px;font-weight:800}
+.modal-save{flex:1.5}
+.modal-save:disabled{opacity:.65;cursor:wait}
+@keyframes modal-fade{from{opacity:0}to{opacity:1}}
+@keyframes modal-rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:420px){.edit-modal{padding:21px;border-radius:22px}.edit-modal h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.modal-backdrop,.edit-modal{animation:none}}
